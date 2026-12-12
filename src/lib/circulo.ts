@@ -25,7 +25,7 @@ export const MENSAJES_CIRCULO: Record<string, string> = {
   PIN_INVALIDO: "El PIN necesita al menos 6 caracteres y no puede ser tan largo.",
   PIN_NO_COINCIDE: "Los dos PIN no coinciden. Revísalos con calma.",
   LIMITE_CREACION: "Hoy se crearon muchos círculos, intenta en un rato.",
-  RED: "No pudimos conectarnos. Revisa tu internet e intenta de nuevo.",
+  RED: "No pudimos conectarnos. Revisa tu internet o intenta de nuevo en unos minutos.",
 };
 
 export function linkCirculo(origin: string, base: string | undefined, codigo: string): string {

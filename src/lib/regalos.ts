@@ -39,7 +39,7 @@ export function escucharSesionInvalida(oyente: (mensaje: string) => void) {
   oyentes.add(oyente); return () => { oyentes.delete(oyente); };
 }
 function respuesta(data: unknown, error: unknown, guardada = true): Respuesta {
-  if (error || !data || typeof data !== "object") throw new Error("No pudimos conectarnos. Revisa tu internet e intenta de nuevo.");
+  if (error || !data || typeof data !== "object") throw new Error("No pudimos conectarnos. Revisa tu internet o intenta de nuevo en unos minutos.");
   const r = data as Respuesta;
   if (!r.ok) {
     const mensaje = r.error === "BLOQUEADO" ? `Demasiados intentos. Intenta de nuevo en ${Math.max(1, Math.ceil(r.minutos ?? 15))} minutos`
