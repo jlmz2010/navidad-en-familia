@@ -8,13 +8,14 @@ import { supabase } from "@/integrations/supabase/client";
 import { MENSAJES_CIRCULO, NOMBRE_MAX, linkCirculo, textoInvitacion, textoPin, urlWhatsApp, validarNombreCirculo, validarPin } from "@/lib/circulo";
 import { linkAdministrador } from "@/lib/admin-circulo";
 import { ClavesAdministrador, Dato } from "./ClavesAdministrador";
+import { Manual } from "./Manual";
 
 type Listo = { nombre: string; pin: string; token: string; link: string; adminLink: string; codigo: string };
 
 function Explicacion() {
   return (
     <ul className="space-y-1 text-sm text-muted-foreground">
-      <li>🎁 Cada quien pone 3 deseos, uno de cada nivel.</li>
+      <li>🎁 Cada quien pone 3 o 4 deseos: los 3 primeros, uno de cada nivel, y si quiere un 4º de cualquier nivel.</li>
       <li>🤫 Puedes elegir regalar el deseo de otra persona; nadie ve si sus deseos fueron elegidos.</li>
       <li>💛 Regalar es opcional, aquí no hay presión.</li>
     </ul>
@@ -56,6 +57,7 @@ export function CrearCirculo() {
         <p className="mt-3 break-words text-lg opacity-90 [overflow-wrap:anywhere]">
           {listo ? `"${listo.nombre}" ya existe. Guarda estos datos: solo se muestran esta vez.` : "Un espacio privado para que tu familia comparta sus deseos de Navidad."}
         </p>
+        <div className="mt-2"><Manual claro /></div>
 
         {listo ? (
           <section className="mt-10 min-w-0 space-y-5 rounded-3xl bg-card p-6 text-card-foreground shadow-soft">

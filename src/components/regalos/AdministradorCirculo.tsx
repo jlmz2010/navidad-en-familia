@@ -9,6 +9,7 @@ import { extraerToken, tomarToken, llamarAdmin, mensajeAdmin, linkAdministrador,
 import { codigoCirculo } from "@/lib/sesion-circulo";
 import { validarPin, textoPin, urlWhatsApp } from "@/lib/circulo";
 import { ClavesAdministrador } from "./ClavesAdministrador";
+import { Manual } from "./Manual";
 
 function CamposPin({ pin, repetir, setPin, setRepetir, prefijo }: { pin: string; repetir: string; setPin: (v: string) => void; setRepetir: (v: string) => void; prefijo: string }) {
   const [ver, setVer] = useState(false);
@@ -37,6 +38,7 @@ export function AdministradorCirculo() {
   const [codigo, setCodigo] = useState("");
   const [pinReclamar, setPinReclamar] = useState("");
   const [verReclamar, setVerReclamar] = useState(false);
+  const [verClave, setVerClave] = useState(false);
   const [claves, setClaves] = useState<{ token: string; link: string; nombre: string } | null>(null);
 
   async function acceder(t: string) {
@@ -96,7 +98,7 @@ export function AdministradorCirculo() {
   const alerta = <>{error && <p role="alert" className="break-words text-sm font-semibold text-destructive">{error}</p>}{aviso && <p role="status" className="break-words rounded-lg bg-muted p-3 text-sm">{aviso}</p>}</>;
 
   return <main className="mx-auto min-h-screen w-full min-w-0 max-w-xl px-5 pb-12 pt-8 [overflow-wrap:anywhere]">
-    <header className="mb-8 space-y-3"><Button asChild variant="link" className="px-0 text-muted-foreground"><Link to="/">← Volver a Navidad en Familia</Link></Button><p className="text-4xl">🎄</p><h1 className="text-3xl font-bold">Administrador del círculo</h1></header>
+    <header className="mb-8 space-y-3"><Button asChild variant="link" className="px-0 text-muted-foreground"><Link to="/">← Volver a Navidad en Familia</Link></Button><p className="text-4xl">🎄</p><h1 className="text-3xl font-bold">Administrador del círculo</h1><Manual /></header>
     <div className="space-y-6">{alerta}
       {claves ? <section className="min-w-0 space-y-5">
         <h2 className="text-2xl font-bold">¡Ya administras {claves.nombre}!</h2>
@@ -115,7 +117,7 @@ export function AdministradorCirculo() {
         </form>
         <section className="space-y-4 border-t border-destructive/40 pt-6"><h3 className="text-xl font-bold text-destructive">Zona de peligro</h3><p className="text-sm">Borrar el círculo elimina todos sus deseos. No se puede deshacer.</p><Label htmlFor="confirmacion">Escribe exactamente: {info.nombre}</Label><Input id="confirmacion" value={confirmacion} onChange={e => setConfirmacion(e.target.value)} autoComplete="off" className="h-12 text-base" /><Button variant="destructive" disabled={ocupado || confirmacion !== info.nombre} onClick={borrar} className="h-12 w-full"><Trash2 className="h-4 w-4" />Borrar círculo</Button></section>
       </> : <>
-        <form onSubmit={e => { e.preventDefault(); const t = extraerToken(entrada); if (!t) { setError(mensajeAdmin("ADMIN_INVALIDO")); return; } void acceder(t); }} noValidate className="space-y-4"><Label htmlFor="admin-clave">Clave de administrador</Label><Input id="admin-clave" value={entrada} onChange={e => setEntrada(e.target.value)} type="password" autoComplete="off" autoCapitalize="none" autoCorrect="off" placeholder="Pega la clave o el link de administrador" className="h-12 text-base" /><Button type="submit" disabled={ocupado} className="h-12 w-full">{ocupado ? "Validando…" : "Entrar como administrador"}</Button></form>
+        <form onSubmit={e => { e.preventDefault(); const t = extraerToken(entrada); if (!t) { setError(mensajeAdmin("ADMIN_INVALIDO")); return; } void acceder(t); }} noValidate className="space-y-4"><Label htmlFor="admin-clave">Clave de administrador</Label><div className="relative"><Input id="admin-clave" value={entrada} onChange={e => setEntrada(e.target.value)} type={verClave ? "text" : "password"} autoComplete="off" autoCapitalize="none" autoCorrect="off" placeholder="Pega la clave o el link de administrador" className="h-12 pr-12 text-base" /><Button type="button" variant="ghost" size="icon" className="absolute right-1 top-1 h-10 w-10" aria-label={verClave ? "Ocultar clave" : "Mostrar clave"} title={verClave ? "Ocultar clave" : "Mostrar clave"} onClick={() => setVerClave(!verClave)}>{verClave ? <EyeOff /> : <Eye />}</Button></div><Button type="submit" disabled={ocupado} className="h-12 w-full">{ocupado ? "Validando…" : "Entrar como administrador"}</Button></form>
         <form onSubmit={reclamar} noValidate className="space-y-4 rounded-lg border border-border p-5"><h2 className="text-xl font-bold">Reclamar administración</h2><p className="text-sm text-muted-foreground">Solo para círculos que todavía no tienen administrador.</p><Label htmlFor="reclamar-codigo">Link o código del círculo</Label><Input id="reclamar-codigo" value={codigo} onChange={e => setCodigo(e.target.value)} autoComplete="off" className="h-12 text-base" /><Label htmlFor="reclamar-pin">PIN</Label><div className="relative"><Input id="reclamar-pin" value={pinReclamar} onChange={e => setPinReclamar(e.target.value)} type={verReclamar ? "text" : "password"} autoComplete="off" className="h-12 pr-12 text-base" /><Button type="button" variant="ghost" size="icon" className="absolute right-1 top-1 h-10 w-10" aria-label={verReclamar ? "Ocultar PIN del círculo" : "Mostrar PIN del círculo"} title="Mostrar u ocultar PIN" onClick={() => setVerReclamar(!verReclamar)}>{verReclamar ? <EyeOff /> : <Eye />}</Button></div><Button type="submit" variant="outline" disabled={ocupado} className="h-12 w-full">Reclamar administración</Button></form>
       </>}
     </div>

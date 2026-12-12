@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Entrada } from "@/components/regalos/Entrada";
 import { MiLista } from "@/components/regalos/MiLista";
 import { Familia } from "@/components/regalos/Familia";
+import { Manual } from "@/components/regalos/Manual";
 import { escucharSesionInvalida } from "@/lib/regalos";
 import { leerSesion, leerIdentidad, guardarSesion, descartarSesionVieja, type Identidad, type Sesion } from "@/lib/sesion-circulo";
 import { extraerToken, entregarToken } from "@/lib/admin-circulo";
@@ -68,7 +69,7 @@ function Index() {
         <TabsContent value="mi"><MiLista sesion={sesion} /></TabsContent>
         <TabsContent value="familia"><Familia sesion={sesion} /></TabsContent>
       </Tabs>
-      <Button asChild variant="link" className="mt-6 text-muted-foreground"><Link to="/admin">Soy administrador</Link></Button>
+      <div className="mt-6 flex flex-wrap items-center gap-x-6"><Manual /><Button asChild variant="link" className="px-0 text-muted-foreground"><Link to="/admin">Soy administrador</Link></Button></div>
     </main>
   );
 }

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { entrar, type Sesion } from "@/lib/regalos";
+import { Manual } from "./Manual";
 import { armarPersona, codigoCirculo, guardarIdentidad, type Identidad } from "@/lib/sesion-circulo";
 
 export function Entrada({ onEntrar, identidad, aviso }: { onEntrar: (s: Sesion) => void; identidad: Identidad; aviso: string | null }) {
@@ -46,6 +47,7 @@ export function Entrada({ onEntrar, identidad, aviso }: { onEntrar: (s: Sesion) 
         <p className="text-5xl">🎄</p>
         <h1 className="mt-4 text-4xl font-bold leading-tight">Navidad en Familia</h1>
         <p className="mt-3 text-lg opacity-90">Cuéntanos qué te haría ilusión esta Navidad. Regalar es opcional, aquí no hay presión 💛</p>
+        <div className="mt-2"><Manual claro /></div>
         <form onSubmit={enviar} className="mt-8 min-w-0 space-y-5 rounded-3xl bg-card p-6 text-card-foreground shadow-soft">
           <h2 className="text-xl font-bold">Entrar a mi círculo</h2>
           {aviso && <p role="alert" className="break-words text-sm text-destructive">{aviso}</p>}
