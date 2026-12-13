@@ -28,8 +28,8 @@ BEGIN
   ASSERT (public.guardar_deseo_c(codigo_qa,pin,'Ana',NULL,'QA','muy_barato',NULL,NULL)->>'ok')::boolean, 'third level';
   ASSERT public.guardar_deseo_c(codigo_qa,pin,'Ana',deseo,'QA','sin_costo',NULL,NULL)->>'error'='FALTA_NIVEL', 'edit preserves levels';
   ASSERT (public.guardar_deseo_c(codigo_qa,pin,'Ana',NULL,'QA','normal',NULL,NULL)->>'ok')::boolean, 'optional fourth';
-  ASSERT public.guardar_deseo_c(codigo_qa,pin,'Ana',NULL,'QA','normal',NULL,NULL)->>'error'='MAXIMO_4', 'maximum four';
-  ASSERT jsonb_array_length(public.mi_lista_c(codigo_qa,pin,' ana ')->'deseos')=4, 'normalized person';
+  ASSERT (public.guardar_deseo_c(codigo_qa,pin,'Ana',NULL,'QA','normal',NULL,NULL)->>'ok')::boolean, 'unlimited extras';
+  ASSERT jsonb_array_length(public.mi_lista_c(codigo_qa,pin,' ana ')->'deseos')=5, 'normalized person';
   ASSERT NOT EXISTS(SELECT 1 FROM jsonb_array_elements(public.mi_lista_c(codigo_qa,pin,'Ana')->'deseos') x WHERE x ? 'apartado_por'), 'private my list';
   FOR i IN 2..30 LOOP
    ASSERT (public.guardar_deseo_c(codigo_qa,pin,'Persona '||i,NULL,'QA','normal',NULL,NULL)->>'ok')::boolean, 'members up to thirty';

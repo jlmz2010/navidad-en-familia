@@ -25,7 +25,6 @@ const MENSAJES: Record<string, string> = {
   CIRCULO_O_PIN_INCORRECTO: "El link o el PIN no coinciden",
   CIRCULO_LLENO: "Este círculo ya está lleno",
   NOMBRE_INVALIDO: "Escribe tu nombre (de 2 a 40 letras).",
-  MAXIMO_4: "Ya tienes 4 deseos, ¡es el máximo!",
   FALTA_NIVEL: "Tus primeros 3 deseos van uno de cada nivel. Elige el nivel que te falta.",
   LINK_INVALIDO: "El link debe comenzar con http:// o https:// y tener una dirección válida.",
   NO_ENCONTRADO: "No encontramos ese deseo.",
@@ -83,10 +82,9 @@ export async function soltar(s: Sesion, id: string) {
   const { data, error } = await supabase.rpc("soltar_c", { ...p(s), p_id: id }); respuesta(data, error);
 }
 
-/** Niveles que aún puede usar el siguiente deseo según la regla 3 obligatorios + 1 libre. */
+/** Niveles que aún puede usar el siguiente deseo según la regla 3 obligatorios + extras libres sin límite. */
 export function nivelesPermitidos(lista: { nivel: Nivel }[]): Nivel[] {
   const usados = new Set(lista.map((d) => d.nivel));
   const faltan = NIVELES.map((n) => n.id).filter((n) => !usados.has(n));
-  if (lista.length >= 4) return [];
   return lista.length < 3 || faltan.length > 0 ? faltan : NIVELES.map((n) => n.id);
 }

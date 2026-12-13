@@ -47,8 +47,9 @@ suite("reglas por RPC real (base vacía de QA)", () => {
       expect(cuarto.error).toBeNull();
       if (!cuarto.data) throw new Error("No se creó el cuarto deseo");
       propios.push(cuarto.data);
-      expect((await guardar(persona, "normal")).error?.message).toContain("MAXIMO_4");
-      expect((await supabase.rpc("borrar_deseo", { p_clave: clave ?? "", p_persona: persona, p_id: cuarto.data })).error).toBeNull();
+      const quinto = await guardar(persona, "normal");
+      expect(quinto.error).toBeNull();
+      for (const id of [quinto.data, cuarto.data]) expect((await supabase.rpc("borrar_deseo", { p_clave: clave ?? "", p_persona: persona, p_id: id ?? "" })).error).toBeNull();
       propios.pop();
     }
   });

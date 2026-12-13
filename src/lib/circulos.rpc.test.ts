@@ -22,7 +22,7 @@ suite("RPCs: aislamiento real de dos círculos", () => {
     expect((await guardar(uno, "sin_costo")).data).toMatchObject({ ok: false, error: "FALTA_NIVEL" });
     expect((await guardar(uno, "sin_costo", primero.id, "javascript:alert(1)")).data).toMatchObject({ ok: false, error: "LINK_INVALIDO" });
     for (const nivel of ["muy_barato", "normal", "normal"]) expect((await guardar(uno, nivel)).data).toMatchObject({ ok: true });
-    expect((await guardar(uno, "normal")).data).toMatchObject({ ok: false, error: "MAXIMO_4" });
+    expect((await guardar(uno, "normal")).data).toMatchObject({ ok: true });
     const otro = { ...p, p_codigo: dos };
     expect((await supabase.rpc("mi_lista_c", otro)).data).toMatchObject({ ok: true, deseos: [] });
     expect((await supabase.rpc("familia_c", { ...otro, p_persona: "Beto R." })).data).toMatchObject({ ok: true, deseos: [] });
@@ -31,7 +31,7 @@ suite("RPCs: aislamiento real de dos círculos", () => {
     expect((await supabase.rpc("soltar_c", { ...otro, p_persona: "Beto R.", p_id: primero.id })).data).toMatchObject({ ok: false });
     await supabase.rpc("borrar_deseo_c", { ...otro, p_id: primero.id });
     const lista = (await supabase.rpc("mi_lista_c", p)).data as { deseos: { id: string }[] };
-    expect(lista.deseos).toHaveLength(4);
+    expect(lista.deseos).toHaveLength(5);
     expect(lista.deseos.some((d) => d.id === primero.id)).toBe(true);
     expect(JSON.stringify(lista)).not.toContain("apartado_por");
     for (const d of lista.deseos) await supabase.rpc("borrar_deseo_c", { ...p, p_id: d.id });

@@ -13,10 +13,10 @@ describe("nivelesPermitidos", () => {
     expect(nivelesPermitidos([{ nivel: "normal" }, { nivel: "normal" }, { nivel: "muy_barato" }])).toEqual(["sin_costo"]));
   it("con 3 deseos del mismo nivel... no puede pasar: con 2 iguales solo deja el que falta", () =>
     expect(nivelesPermitidos([{ nivel: "normal" }, { nivel: "normal" }])).toEqual(["sin_costo", "muy_barato"]));
-  it("con los 3 niveles cubiertos, el 4º puede ser cualquiera", () =>
+  it("con los 3 niveles cubiertos, los extras pueden ser de cualquiera", () =>
     expect(nivelesPermitidos([{ nivel: "normal" }, { nivel: "sin_costo" }, { nivel: "muy_barato" }]).length).toBe(3));
-  it("con 4 deseos no permite más", () =>
-    expect(nivelesPermitidos([{ nivel: "normal" }, { nivel: "sin_costo" }, { nivel: "muy_barato" }, { nivel: "normal" }])).toEqual([]));
+  it("con 4 o más deseos se pueden agregar más de cualquier nivel", () =>
+    expect(nivelesPermitidos([{ nivel: "normal" }, { nivel: "sin_costo" }, { nivel: "muy_barato" }, { nivel: "normal" }, { nivel: "normal" }]).length).toBe(3));
 });
 
 describe("links", () => {
