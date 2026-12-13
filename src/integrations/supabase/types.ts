@@ -26,6 +26,7 @@ export type Database = {
           nombre: string
           pin_hash: string
         }
+        ComputedFields: never
         Insert: {
           admin_hash?: string | null
           bloqueado_hasta?: string | null
@@ -55,6 +56,7 @@ export type Database = {
           clave_familiar: string
           id: number
         }
+        ComputedFields: never
         Insert: {
           clave_familiar: string
           id?: number
@@ -77,6 +79,7 @@ export type Database = {
           persona: string
           titulo: string
         }
+        ComputedFields: never
         Insert: {
           apartado_por?: string | null
           circulo_id?: string
