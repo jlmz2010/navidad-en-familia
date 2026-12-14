@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { nivelesPermitidos, linkSeguro } from "./regalos";
+import { MAX_DESEOS, nivelesPermitidos, linkSeguro, type Nivel } from "./regalos";
 
 describe("nivelesPermitidos", () => {
   it("con lista vacía permite los 3 niveles", () => expect(nivelesPermitidos([]).length).toBe(3));
@@ -15,8 +15,16 @@ describe("nivelesPermitidos", () => {
     expect(nivelesPermitidos([{ nivel: "normal" }, { nivel: "normal" }])).toEqual(["sin_costo", "muy_barato"]));
   it("con los 3 niveles cubiertos, los extras pueden ser de cualquiera", () =>
     expect(nivelesPermitidos([{ nivel: "normal" }, { nivel: "sin_costo" }, { nivel: "muy_barato" }]).length).toBe(3));
-  it("con 4 o más deseos se pueden agregar más de cualquier nivel", () =>
+  it("con 4 a 9 deseos se pueden agregar más de cualquier nivel", () =>
     expect(nivelesPermitidos([{ nivel: "normal" }, { nivel: "sin_costo" }, { nivel: "muy_barato" }, { nivel: "normal" }, { nivel: "normal" }]).length).toBe(3));
+});
+
+describe("tope de deseos", () => {
+  const lista = (n: number) => Array.from({ length: n }, (_, i) => ({ nivel: (["sin_costo", "muy_barato", "normal"] as Nivel[])[i % 3] ?? "normal" }));
+  it("con 9 permite agregar", () => expect(nivelesPermitidos(lista(MAX_DESEOS - 1))).toHaveLength(3));
+  it.each([MAX_DESEOS, MAX_DESEOS + 1])("con %i no permite agregar", (n) => expect(nivelesPermitidos(lista(n))).toEqual([]));
+  it("editar con 10 sigue disponible", () => expect(nivelesPermitidos(lista(MAX_DESEOS - 1), true)).toHaveLength(3));
+  it("editar una lista preexistente superior al tope sigue disponible", () => expect(nivelesPermitidos(lista(MAX_DESEOS + 1), true)).toHaveLength(3));
 });
 
 describe("links", () => {

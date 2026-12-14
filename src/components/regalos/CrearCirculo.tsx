@@ -15,7 +15,7 @@ type Listo = { nombre: string; pin: string; token: string; link: string; adminLi
 function Explicacion() {
   return (
     <ul className="space-y-1 text-sm text-muted-foreground">
-      <li>🎁 Cada quien pone sus 3 primeros deseos, uno de cada nivel, y después todos los que quiera.</li>
+      <li>🎁 Cada quien pone sus 3 primeros deseos, uno de cada nivel, y después extras de cualquier nivel, hasta 10 deseos por persona.</li>
       <li>🤫 Puedes elegir regalar el deseo de otra persona; nadie ve si sus deseos fueron elegidos.</li>
       <li>💛 Regalar es opcional, aquí no hay presión.</li>
     </ul>

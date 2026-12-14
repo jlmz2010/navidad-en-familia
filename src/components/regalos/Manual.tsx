@@ -27,7 +27,7 @@ const PASOS: { titulo: string; texto: string }[] = [
   {
     titulo: "4. Arma tu lista",
     texto:
-      "En Mi lista pon 3 deseos, uno de cada nivel: 💌 Sin costo, 🍬 Muy barato y 🎁 Normal. Después, agrega todos los que quieras, de cualquier nivel. Puedes poner un link y una nota.",
+      "En Mi lista pon 3 deseos, uno de cada nivel: 💌 Sin costo, 🍬 Muy barato y 🎁 Normal. Después, agrega extras de cualquier nivel, hasta 10 deseos por persona. Puedes poner un link y una nota.",
   },
   {
     titulo: "5. Ve las listas de los demás",

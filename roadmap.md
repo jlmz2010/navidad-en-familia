@@ -8,3 +8,6 @@
 - [x] F2.4: funciones aditivas de administración con validación y protección del original.
 - [x] F2.4: panel, enlace en portada y claves de una sola vez, solo en memoria.
 - [x] F2.4: pruebas de helpers, RPC y pantalla; limpieza e integridad del original. Protección original inspeccionada sin reclamarla; llamada con token real no disponible por restricción.
+
+- [x] F2.6: tope de 10 en ambas funciones de guardado, textos y contador.
+- [x] F2.6: pruebas automáticas y pantalla, limpieza e integridad del original.

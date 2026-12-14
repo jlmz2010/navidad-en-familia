@@ -1,4 +1,5 @@
 import { afterAll, describe, expect, it } from "vitest";
+import { MAX_DESEOS } from "./regalos";
 import { supabase } from "@/integrations/supabase/client";
 
 const clave = process.env['FAMILY_QA_KEY'];
@@ -52,5 +53,15 @@ suite("reglas por RPC real (base vacía de QA)", () => {
       for (const id of [quinto.data, cuarto.data]) expect((await supabase.rpc("borrar_deseo", { p_clave: clave ?? "", p_persona: persona, p_id: id ?? "" })).error).toBeNull();
       propios.pop();
     }
+    for (let n = 4; n <= MAX_DESEOS; n++) {
+      const r = await guardar(persona, "normal");
+      expect(r.error).toBeNull();
+      if (r.data) propios.push(r.data);
+    }
+    expect((await guardar(persona, "normal")).error?.message).toContain("MAXIMO_10");
+    const lista = await supabase.rpc("mi_lista", { p_clave: clave ?? "", p_persona: persona });
+    expect(lista.error).toBeNull();
+    expect(lista.data).toHaveLength(MAX_DESEOS);
+    expect((await guardar(persona, "sin_costo", "", primero)).error).toBeNull();
   });
 });

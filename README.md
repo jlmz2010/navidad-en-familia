@@ -10,9 +10,9 @@ Requisitos de negocio:
 
 - Pantalla 1: campo "Clave familiar" y campo "Tu nombre". Botón Entrar. El nombre se guarda en el celular (localStorage).
 
-- Cada persona tiene al menos 3 deseos, sin máximo. Cada deseo: título, nivel (Sin costo / Muy barato / Normal), link opcional y nota opcional.
+- Cada persona tiene de 3 a 10 deseos. Cada deseo: título, nivel (Sin costo / Muy barato / Normal), link opcional y nota opcional.
 
-- Los 3 primeros deseos son obligatorios, uno por nivel. Después puede agregar todos los que quiera, de cualquier nivel.
+- Los 3 primeros deseos son obligatorios, uno por nivel. Después puede agregar hasta 7 extras de cualquier nivel: hasta 10 deseos por persona.
 
 - Pantalla "Mi lista": agregar, editar y borrar mis deseos. Aquí NO se muestra si alguien apartó uno.
 

@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { NIVELES, nivelInfo, nivelesPermitidos, linkSeguro, miLista, guardarDeseo, borrarDeseo, type Deseo, type Nivel, type Sesion } from "@/lib/regalos";
+import { MAX_DESEOS, NIVELES, nivelInfo, nivelesPermitidos, linkSeguro, miLista, guardarDeseo, borrarDeseo, type Deseo, type Nivel, type Sesion } from "@/lib/regalos";
 
 type Borrador = { id?: string; titulo: string; nivel: Nivel; link: string; nota: string };
 
@@ -23,7 +23,7 @@ export function MiLista({ sesion }: { sesion: Sesion }) {
   const usados = new Set(lista.map((d) => d.nivel));
   const faltan = NIVELES.filter((n) => !usados.has(n.id));
   const permitidosNuevo = nivelesPermitidos(lista);
-  const permitidosEdit = edit ? (edit.id ? nivelesPermitidos(lista.filter((d) => d.id !== edit.id)) : permitidosNuevo) : [];
+  const permitidosEdit = edit ? (edit.id ? nivelesPermitidos(lista.filter((d) => d.id !== edit.id), true) : permitidosNuevo) : [];
 
   async function guardar(e: React.FormEvent) {
     e.preventDefault(); if (!edit) return;
@@ -41,8 +41,11 @@ export function MiLista({ sesion }: { sesion: Sesion }) {
     <section className="min-w-0 space-y-4 break-words [overflow-wrap:anywhere]">
       <div className="rounded-2xl bg-muted p-4 text-sm">
         {faltan.length ? (
-          <p>Te faltan <b>{faltan.length}</b> deseo{faltan.length > 1 ? "s" : ""} (uno de cada nivel: <b>{faltan.map((f) => f.label).join(" y ")}</b>). Después, agrega todos los que quieras, de cualquier nivel.</p>
-        ) : <p>¡Ya tienes tus 3 deseos! 🎉 Si se te antoja, agrega todos los que quieras, de cualquier nivel.</p>}
+          <p>Te faltan <b>{faltan.length}</b> deseo{faltan.length > 1 ? "s" : ""} (uno de cada nivel: <b>{faltan.map((f) => f.label).join(" y ")}</b>). Después, puedes agregar extras de cualquier nivel, hasta 10 deseos por persona.</p>
+        ) : lista.length >= MAX_DESEOS
+          ? <p>¡Tu lista está completa con {MAX_DESEOS} deseos! 🎉</p>
+          : <p>¡Ya tienes tus 3 deseos! 🎉 Puedes agregar hasta {MAX_DESEOS} en total.</p>}
+        <p className="mt-2 font-semibold">{lista.length} de {MAX_DESEOS}</p>
       </div>
 
       {lista.map((d) => {

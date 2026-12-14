@@ -2,6 +2,8 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Sesion } from "./sesion-circulo";
 export { leerSesion, guardarSesion, type Sesion } from "./sesion-circulo";
 
+export const MAX_DESEOS = 10;
+
 export type Nivel = "sin_costo" | "muy_barato" | "normal";
 export const NIVELES: { id: Nivel; label: string; emoji: string; ayuda: string; clase: string }[] = [
   { id: "sin_costo", label: "Sin costo", emoji: "💌", ayuda: "Un abrazo, una carta, un favor, algo hecho a mano", clase: "bg-nivel-gratis" },
@@ -25,6 +27,7 @@ const MENSAJES: Record<string, string> = {
   CIRCULO_O_PIN_INCORRECTO: "El link o el PIN no coinciden",
   CIRCULO_LLENO: "Este círculo ya está lleno",
   NOMBRE_INVALIDO: "Escribe tu nombre (de 2 a 40 letras).",
+  MAXIMO_10: "Ya tienes 10 deseos, ¡es el máximo! Si quieres uno nuevo, borra o cambia alguno.",
   FALTA_NIVEL: "Tus primeros 3 deseos van uno de cada nivel. Elige el nivel que te falta.",
   LINK_INVALIDO: "El link debe comenzar con http:// o https:// y tener una dirección válida.",
   NO_ENCONTRADO: "No encontramos ese deseo.",
@@ -82,8 +85,9 @@ export async function soltar(s: Sesion, id: string) {
   const { data, error } = await supabase.rpc("soltar_c", { ...p(s), p_id: id }); respuesta(data, error);
 }
 
-/** Niveles que aún puede usar el siguiente deseo según la regla 3 obligatorios + extras libres sin límite. */
-export function nivelesPermitidos(lista: { nivel: Nivel }[]): Nivel[] {
+/** Tres niveles obligatorios y hasta MAX_DESEOS en total; editar no tiene tope. */
+export function nivelesPermitidos(lista: { nivel: Nivel }[], editando = false): Nivel[] {
+  if (!editando && lista.length >= MAX_DESEOS) return [];
   const usados = new Set(lista.map((d) => d.nivel));
   const faltan = NIVELES.map((n) => n.id).filter((n) => !usados.has(n));
   return lista.length < 3 || faltan.length > 0 ? faltan : NIVELES.map((n) => n.id);
