@@ -82,7 +82,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           apartado_por?: string | null
-          circulo_id?: string
+          circulo_id: string
           creado?: string
           id?: string
           link?: string | null
@@ -118,10 +118,6 @@ export type Database = {
     }
     Functions: {
       _admin_validar_c: { Args: { p_token: string }; Returns: string }
-      _validar: {
-        Args: { p_clave: string; p_persona: string }
-        Returns: string
-      }
       _validar_c: {
         Args: { p_codigo: string; p_persona?: string; p_pin: string }
         Returns: Json
@@ -139,10 +135,6 @@ export type Database = {
         Args: { p_persona: string; p_token: string }
         Returns: Json
       }
-      apartar: {
-        Args: { p_clave: string; p_id: string; p_persona: string }
-        Returns: boolean
-      }
       apartar_c: {
         Args: {
           p_codigo: string
@@ -151,10 +143,6 @@ export type Database = {
           p_pin: string
         }
         Returns: Json
-      }
-      borrar_deseo: {
-        Args: { p_clave: string; p_id: string; p_persona: string }
-        Returns: undefined
       }
       borrar_deseo_c: {
         Args: {
@@ -169,38 +157,13 @@ export type Database = {
         Args: { p_nombre: string; p_pin: string }
         Returns: Json
       }
-      entrar: { Args: { p_clave: string; p_persona: string }; Returns: string }
       entrar_circulo: {
         Args: { p_codigo: string; p_pin: string }
         Returns: Json
       }
-      familia: {
-        Args: { p_clave: string; p_persona: string }
-        Returns: {
-          estado: string
-          id: string
-          link: string
-          nivel: string
-          nota: string
-          persona: string
-          titulo: string
-        }[]
-      }
       familia_c: {
         Args: { p_codigo: string; p_persona: string; p_pin: string }
         Returns: Json
-      }
-      guardar_deseo: {
-        Args: {
-          p_clave: string
-          p_id: string
-          p_link: string
-          p_nivel: string
-          p_nota: string
-          p_persona: string
-          p_titulo: string
-        }
-        Returns: string
       }
       guardar_deseo_c: {
         Args: {
@@ -215,17 +178,6 @@ export type Database = {
         }
         Returns: Json
       }
-      mi_lista: {
-        Args: { p_clave: string; p_persona: string }
-        Returns: {
-          creado: string
-          id: string
-          link: string
-          nivel: string
-          nota: string
-          titulo: string
-        }[]
-      }
       mi_lista_c: {
         Args: { p_codigo: string; p_persona: string; p_pin: string }
         Returns: Json
@@ -233,10 +185,6 @@ export type Database = {
       reclamar_admin_c: {
         Args: { p_codigo: string; p_pin: string }
         Returns: Json
-      }
-      soltar: {
-        Args: { p_clave: string; p_id: string; p_persona: string }
-        Returns: boolean
       }
       soltar_c: {
         Args: {

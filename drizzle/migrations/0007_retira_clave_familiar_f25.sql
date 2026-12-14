@@ -1,0 +1,12 @@
+DROP FUNCTION public.entrar(text,text);
+DROP FUNCTION public.mi_lista(text,text);
+DROP FUNCTION public.guardar_deseo(text,text,uuid,text,text,text,text);
+DROP FUNCTION public.borrar_deseo(text,text,uuid);
+DROP FUNCTION public.familia(text,text);
+DROP FUNCTION public.apartar(text,text,uuid);
+DROP FUNCTION public.soltar(text,text,uuid);
+DROP FUNCTION public._validar(text,text);
+DELETE FROM public.config WHERE id=1;
+REVOKE ALL ON public.config FROM PUBLIC, anon, authenticated;
+COMMENT ON TABLE public.config IS 'DEPRECATED: la clave familiar fue retirada en F2.5; el acceso es solo por círculos con PIN.';
+ALTER TABLE public.deseos ALTER COLUMN circulo_id DROP DEFAULT;

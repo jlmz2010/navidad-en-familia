@@ -11,3 +11,4 @@
 
 - [x] F2.6: tope de 10 en ambas funciones de guardado, textos y contador.
 - [x] F2.6: pruebas automáticas y pantalla, limpieza e integridad del original.
+- [x] F2.5: QA de seguridad, retiro de la clave familiar, limpieza de pruebas y revisión de hidratación.

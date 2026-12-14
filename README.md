@@ -2,13 +2,13 @@
 
 Rol: Desarrollador UI/UX y Frontend.
 
-Contexto: App web en español para que mi familia arme su lista de regalos de Navidad. Sin registro: cada quien entra con una clave familiar única y su nombre de pila. Mobile-first, simple y cálida.
+Contexto: App web en español para que mi familia arme su lista de regalos de Navidad. Sin registro: cada familia crea un círculo privado; cada quien entra con el link del círculo, su PIN, su nombre de pila e inicial del apellido. Mobile-first, simple y cálida.
 
 Tarea: Crea el componente de entrada y el esquema de datos del ciclo 1.
 
 Requisitos de negocio:
 
-- Pantalla 1: campo "Clave familiar" y campo "Tu nombre". Botón Entrar. El nombre se guarda en el celular (localStorage).
+- Pantalla 1: link o código del círculo, PIN, nombre e inicial. Botón Entrar. Nombre e inicial se guardan en el celular (localStorage).
 
 - Cada persona tiene de 3 a 10 deseos. Cada deseo: título, nivel (Sin costo / Muy barato / Normal), link opcional y nota opcional.
 
@@ -20,9 +20,9 @@ Requisitos de negocio:
 
 - Regalar es opcional. Texto amable, nada de presión.
 
-Especificaciones técnicas: React + Tailwind (Lovable), Supabase. Tabla deseos: id, persona, titulo, nivel, link, nota, apartado_por, creado. Tabla config con la clave familiar.
+Especificaciones técnicas: React + Tailwind (Lovable), Supabase. Tabla deseos: id, persona, titulo, nivel, link, nota, apartado_por, creado. Tabla circulos con el PIN cifrado (bcrypt) y el hash de la clave de administrador.
 
-Restricciones: Sin acceso público a las tablas. RLS cerrado; todo el acceso por funciones RPC que validan la clave familiar. La función que devuelve MI lista nunca regresa apartado_por. Sin cuentas ni correos.
+Restricciones: Sin acceso público a las tablas. RLS cerrado; todo el acceso por funciones RPC que validan el código y el PIN del círculo, con bloqueo tras 5 intentos fallidos. La función que devuelve MI lista nunca regresa apartado_por. Sin cuentas ni correos.
 
 Validación: [PO] 3 niveles claros y regalar opcional. [MK] Tono familiar, español de México, usable en celular.
 

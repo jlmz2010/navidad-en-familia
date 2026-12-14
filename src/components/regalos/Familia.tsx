@@ -13,7 +13,7 @@ export function Familia({ sesion }: { sesion: Sesion }) {
   useEffect(() => { cargar(); }, []);
 
   if (!lista) return <p className="py-10 text-center text-muted-foreground">Cargando a la familia…</p>;
-  if (!lista.length) return <p className="py-10 text-center text-muted-foreground">Todavía nadie más ha escrito su lista. ¡Pásales la clave! 🎄</p>;
+  if (!lista.length) return <p className="py-10 text-center text-muted-foreground">Todavía nadie más ha escrito su lista. ¡Pásales el link del círculo! 🎄</p>;
 
   const grupos = lista.reduce<Record<string, DeseoFamilia[]>>((acc, d) => ((acc[d.persona] ??= []).push(d), acc), {});
 
