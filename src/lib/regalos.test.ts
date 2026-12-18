@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { MAX_DESEOS, nivelesPermitidos, linkSeguro, type Nivel } from "./regalos";
+import { MAX_DESEOS, nivelesPermitidos, linkSeguro, misRegalos, type DeseoFamilia, type Nivel } from "./regalos";
 
 describe("nivelesPermitidos", () => {
   it("con lista vacía permite los 3 niveles", () => expect(nivelesPermitidos([]).length).toBe(3));
@@ -30,4 +30,24 @@ describe("tope de deseos", () => {
 describe("links", () => {
   it.each(["http://example.com", "https://example.com/a", "HTTPS://example.com"])('permite %s', (url) => expect(linkSeguro(url)).toBe(true));
   it.each(["javascript:alert(1)", "data:text/html,test", "ftp://example.com", "//example.com", "no-es-un-link", "https://", "https://example.com\\test"])('rechaza %s', (url) => expect(linkSeguro(url)).toBe(false));
+});
+
+describe("misRegalos", () => {
+  const deseo = (id: string, persona: string, estado: DeseoFamilia["estado"]): DeseoFamilia => ({
+    id, persona, estado, titulo: `Regalo ${id}`, nivel: "normal", link: null, nota: null,
+  });
+
+  it("filtra solo lo apartado por mí y lo agrupa por destinatario", () => {
+    const grupos = misRegalos([
+      deseo("1", "Ana M.", "mio"), deseo("2", "Ana M.", "mio"),
+      deseo("3", "Beto R.", "mio"), deseo("4", "Cata S.", "libre"), deseo("5", "Ana M.", "elegido"),
+    ]);
+    expect(grupos.map(({ persona, deseos }) => ({ persona, ids: deseos.map((d) => d.id) }))).toEqual([
+      { persona: "Ana M.", ids: ["1", "2"] }, { persona: "Beto R.", ids: ["3"] },
+    ]);
+  });
+
+  it("devuelve una lista vacía cuando no he apartado nada", () => {
+    expect(misRegalos([deseo("1", "Ana M.", "libre"), deseo("2", "Beto R.", "elegido")])).toEqual([]);
+  });
 });

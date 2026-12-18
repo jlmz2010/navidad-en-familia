@@ -85,6 +85,17 @@ export async function soltar(s: Sesion, id: string) {
   const { data, error } = await supabase.rpc("soltar_c", { ...p(s), p_id: id }); respuesta(data, error);
 }
 
+export function misRegalos(lista: DeseoFamilia[]) {
+  const grupos = new Map<string, DeseoFamilia[]>();
+  for (const deseo of lista) {
+    if (deseo.estado !== "mio") continue;
+    const grupo = grupos.get(deseo.persona);
+    if (grupo) grupo.push(deseo);
+    else grupos.set(deseo.persona, [deseo]);
+  }
+  return Array.from(grupos, ([persona, deseos]) => ({ persona, deseos }));
+}
+
 /** Tres niveles obligatorios y hasta MAX_DESEOS en total; editar no tiene tope. */
 export function nivelesPermitidos(lista: { nivel: Nivel }[], editando = false): Nivel[] {
   if (!editando && lista.length >= MAX_DESEOS) return [];
