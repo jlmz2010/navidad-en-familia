@@ -7,6 +7,7 @@ import { MiLista } from "@/components/regalos/MiLista";
 import { Familia } from "@/components/regalos/Familia";
 import { MisRegalos } from "@/components/regalos/MisRegalos";
 import { Manual } from "@/components/regalos/Manual";
+import { InstalarApp } from "@/components/regalos/InstalarApp";
 import { useFamiliaCompartida } from "@/hooks/use-familia-compartida";
 import { escucharSesionInvalida } from "@/lib/regalos";
 import { leerSesion, leerIdentidad, guardarSesion, descartarSesionVieja, type Identidad, type Sesion } from "@/lib/sesion-circulo";
@@ -75,7 +76,8 @@ function Index() {
         <TabsContent value="familia"><Familia sesion={sesion} lista={listaFamilia} cargar={cargarFamilia} /></TabsContent>
         <TabsContent value="regalos"><MisRegalos sesion={sesion} lista={listaFamilia} cargar={cargarFamilia} /></TabsContent>
       </Tabs>
-      <div className="mt-6 flex flex-wrap items-center gap-x-6"><Manual /><Button asChild variant="link" className="px-0 text-muted-foreground"><Link to="/admin">Soy administrador</Link></Button></div>
+      <InstalarApp className="mt-8" />
+      <div className="mt-3 flex flex-wrap items-center gap-x-6"><Manual /><Button asChild variant="link" className="px-0 text-muted-foreground"><Link to="/admin">Soy administrador</Link></Button></div>
     </main>
   );
 }

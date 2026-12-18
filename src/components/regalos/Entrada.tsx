@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { entrar, type Sesion } from "@/lib/regalos";
 import { Manual } from "./Manual";
+import { InstalarApp } from "./InstalarApp";
 import { armarPersona, codigoCirculo, guardarIdentidad, type Identidad } from "@/lib/sesion-circulo";
 
 export function Entrada({ onEntrar, identidad, aviso }: { onEntrar: (s: Sesion) => void; identidad: Identidad; aviso: string | null }) {
@@ -78,6 +79,7 @@ export function Entrada({ onEntrar, identidad, aviso }: { onEntrar: (s: Sesion) 
           </Button>
         </form>
         <Button asChild variant="outline" className="mt-5 h-12 w-full rounded-xl bg-card text-base font-bold text-card-foreground"><Link to="/nuevo"><Plus className="h-4 w-4" />Crear círculo de regalos</Link></Button>
+        <InstalarApp className="mt-3" />
         <Button asChild variant="link" className="mt-3 w-full text-primary-foreground"><Link to="/admin">Soy administrador</Link></Button>
       </div>
     </main>
